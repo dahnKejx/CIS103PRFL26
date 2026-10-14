@@ -1,0 +1,4 @@
+150, Ralph Kramder, qwe, point must be numeric
+550,  Mary Worth,  -2, points must be between 0 and 1000
+750,  Candy Dawn,  1001, points must be between 0 and 1000
+970, Ming Darkfoot, 1200, points must be between 0 and 1000
