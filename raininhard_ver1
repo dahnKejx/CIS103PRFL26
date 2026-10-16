@@ -1,0 +1,25 @@
+from datetime import datetime
+
+tm = datetime.now()
+print(f'programm started at - > {tm}.')
+
+
+#1 created list with rain data
+rain_data = open('c:/temp/p12ad/rain.txt', 'w')
+
+
+ans = 'y'
+while ans == 'y':
+    rd = []
+    rd = input('enter data about rain - > ')
+    rain_data.append(rd)
+    ans = input('again? y/n -> ')
+        
+raindata = rain_data.write(rd + '\n')
+
+
+
+
+endp = datetime.now()
+print(f'programm finished at - > {endp}')
+
