@@ -1,0 +1,82 @@
+import random
+from datetime import datetime
+
+stime = datetime.now()
+print(f'programm started at {stime}')
+
+def main():
+    name = input('enter your name -> ')
+    ans = 1 
+    while ans == 1:
+        n = random.randint(1, 200)
+        
+        #attempts module
+        atmpsloop = 'true'
+        while 'true':
+            chances_input = input('enter amount of attempts you would like(ENTER for 15) -> ')
+            if chances_input.strip() == '':
+                attempts = 15
+                break
+            try:
+                attempts = int(chances_input)
+            except ValueError:
+                print('invalid -> must be a whole num.')
+                continue
+            if attempts < 1 or attempts > 100:
+                print('invalid must be in range 1-100.')
+                continue
+            break
+        
+        #guess count
+        good_g = 0
+        invalid_g = 0
+        
+        #game main core
+        while attempts > 0:
+            user_input = input('enter an number from 1 to 200: ')
+
+            if user_input.strip() == '':
+                invalid_g += 1
+                print('invalid input -> cannot be blank.')
+                continue
+
+            try:
+                guess = int(user_input)
+            except ValueError:
+                invalid_g += 1
+                print('invalid_input -> must be a whole number.')
+                continue
+
+            if guess < 1 or guess > 200:
+                invalid_g += 1
+                print('invalid input -> must be between 1 and 200.')
+                continue
+                
+            good_g += 1
+            attempts -= 1
+
+            if guess < n:
+                print('guess is low')
+                print(f'attempts -> {attempts}')
+            elif guess > n:
+                print('guess is high')
+                print(f'attempts -> {attempts}')
+            else:
+                print(f'you guessed it, {name}! attempts left: {attempts}')
+                break
+
+        if attempts == 0 and guess != n:
+            print(f'you lost, {name}! the number was {n}')
+        #game overshow
+        print(f'good guesses: {good_g}, invalid guesses: {invalid_g}')
+        
+        ans = input('again? 1 - y, 0 - n: ')
+        print('\n' * 15)
+        
+        if ans == 'n':
+            end_time = datetime.now()
+            
+            print('thanks for playing!')
+            print(f'programm ended at {end_time}')
+
+main()
